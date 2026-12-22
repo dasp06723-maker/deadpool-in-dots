@@ -33,11 +33,7 @@ nav button:hover,nav a:hover,nav button:focus-visible,nav a:focus-visible{color:
 </nav>
 <span class="sr-only">Press Space or R, or the replay button, to play again. The animation contains glowing particles.</span>
 </main>
-<script src="dp0.js"></script>
-<script src="dp1.js"></script>
-<script src="dp2.js"></script>
-<script src="dp3.js"></script>
-<script src="deadpool-data-join.js"></script>
+<script src="deadpool-data.js"></script>
 <script>
 'use strict';
 (() => {
@@ -78,14 +74,14 @@ nav button:hover,nav a:hover,nav button:focus-visible,nav a:focus-visible{color:
 
   function initData() {
     if (!window.DEADPOOL_COUNT || !window.DEADPOOL_POS_B64) {
-      statusEl.textContent = 'DATA MISSING';
+      statusEl.textContent = 'DATA MISSING — upload deadpool-data.js';
       return false;
     }
     count = window.DEADPOOL_COUNT;
     targets = b64ToFloat32(window.DEADPOOL_POS_B64);
     colors = b64ToFloat32(window.DEADPOOL_COL_B64);
-    if (isMobile && count > 12000) {
-      const keep = 12000;
+    if (isMobile && count > 8000) {
+      const keep = 8000;
       const step = count / keep;
       const nt = new Float32Array(keep * 3);
       const nc = new Float32Array(keep * 3);
